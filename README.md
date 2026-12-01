@@ -50,12 +50,25 @@ Some scripts also print diagnostics used in the manuscript.
 
 ## Running
 
-Set the data paths in each script, then run it from any directory, e.g.
+Set the data paths at the top of each script, then run it from any
+directory. For example, Fig. 8 needs only the CNTRL and NOUP WRF output.
+Point it at the directories holding each run's `wrfout_d03_*` files:
+
+```python
+# Fig08_precip_difference.py
+CNTRL_PATH = '/path/to/CNTRL/wrfout/'
+NOUP_PATH  = '/path/to/NOUP/wrfout/'
+```
+
+then run
 
 ```bash
-export SYNOPTIC_TOKEN=<your token>      # Figs 3 and 7 only (csh/tcsh: setenv SYNOPTIC_TOKEN <token>)
-python Fig09_w_plan_view_trajectories.py
+python Fig08_precip_difference.py      # writes Fig/Fig_08.png
 ```
+
+Figs 3 and 7 also download station data from the Synoptic Data API; set
+your API token first with `export SYNOPTIC_TOKEN=<your token>` (csh/tcsh:
+`setenv SYNOPTIC_TOKEN <token>`).
 
 Scripts that average 2-min WRF output over a period (e.g. Figs 9–15) read
 many large files and can take several minutes.
