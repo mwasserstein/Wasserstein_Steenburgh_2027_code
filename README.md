@@ -28,23 +28,23 @@ Wasserstein_Steenburgh_2027_code/
 Each script makes exactly one figure and saves it to `Fig/Fig_NN.png` next to
 the script.
 
-| Figure | Script | Description | Input data |
-|---|---|---|---|
-| 1 | `Fig01_study_area_map.py` | Study-area map and west–east terrain profile | DEM, shapefiles, map tiles |
-| 2 | `Fig02_domain_map.py` | WRF domains, terrain, analysis boxes | WRF CNTRL, NOUP |
-| 3 | `Fig03_era5_radar_overview.py` | ERA5 IVT / 500-hPa height / 700-hPa T and wind, and KMTX radar-estimated precipitation with station totals | ERA5, radar QPE, DEM, WRF CNTRL, Synoptic API |
-| 4 | `Fig04_era5_time_height.py` | ERA5 IVT and time–height section at Salt Lake City | ERA5 |
-| 5 | `Fig05_wrf_synoptic_overview.py` | WRF CNTRL synoptic overview (counterpart of Fig. 3 top row) | WRF CNTRL |
-| 6 | `Fig06_wrf_time_height.py` | WRF CNTRL IVT and time–height section at Salt Lake City | WRF CNTRL |
-| 7 | `Fig07_precip_validation.py` | WRF CNTRL precipitation vs. station observations; Alta Collins time series | WRF CNTRL, Synoptic API |
-| 8 | `Fig08_precip_difference.py` | CNTRL, NOUP, and CNTRL − NOUP precipitation for both periods | WRF CNTRL, NOUP |
-| 9 | `Fig09_w_plan_view_trajectories.py` | Period 1 vertical velocity, water paths, and Lone Peak back-trajectories | WRF CNTRL, NOUP, trajectories |
-| 10 | `Fig10_traj_cross_sections.py` | Period 1 cross sections along the Lone Peak trajectory | WRF CNTRL, NOUP, trajectories |
-| 11 | `Fig11_snow_growth_profiles.py` | Period 1 Wasatch-box snow growth and hydrometeor profiles | WRF CNTRL, NOUP |
-| 12 | `Fig12_w_plan_view.py` | Period 2 vertical velocity and cross-section line | WRF CNTRL, NOUP |
-| 13 | `Fig13_cross_sections.py` | Period 2 cross sections along the bent W→NE line | WRF CNTRL, NOUP |
-| 14 | `Fig14_q_trajectories.py` | Period 2 specific humidity along central Wasatch back-trajectories | WRF CNTRL, NOUP, trajectories |
-| 15 | `Fig15_vapor_flux.py` | Period 2 water vapor flux at 2000 m MSL and along the bent cross section | WRF CNTRL, NOUP |
+| Figure | Script | Description |
+|---|---|---|
+| 1 | `Fig01_study_area_map.py` | Study-area map and west–east terrain profile |
+| 2 | `Fig02_domain_map.py` | WRF domains, terrain, analysis boxes |
+| 3 | `Fig03_era5_radar_overview.py` | ERA5 IVT / 500-hPa height / 700-hPa T and wind, and KMTX radar-estimated precipitation with station totals |
+| 4 | `Fig04_era5_time_height.py` | ERA5 IVT and time–height section at Salt Lake City |
+| 5 | `Fig05_wrf_synoptic_overview.py` | WRF CNTRL synoptic overview (counterpart of Fig. 3 top row) |
+| 6 | `Fig06_wrf_time_height.py` | WRF CNTRL IVT and time–height section at Salt Lake City |
+| 7 | `Fig07_precip_validation.py` | WRF CNTRL precipitation vs. station observations; Alta Collins time series |
+| 8 | `Fig08_precip_difference.py` | CNTRL, NOUP, and CNTRL − NOUP precipitation for both periods |
+| 9 | `Fig09_w_plan_view_trajectories.py` | Period 1 vertical velocity, water paths, and Lone Peak back-trajectories |
+| 10 | `Fig10_traj_cross_sections.py` | Period 1 cross sections along the Lone Peak trajectory |
+| 11 | `Fig11_snow_growth_profiles.py` | Period 1 Wasatch-box snow growth and hydrometeor profiles |
+| 12 | `Fig12_w_plan_view.py` | Period 2 vertical velocity and cross-section line |
+| 13 | `Fig13_cross_sections.py` | Period 2 cross sections along the bent W→NE line |
+| 14 | `Fig14_q_trajectories.py` | Period 2 specific humidity along central Wasatch back-trajectories |
+| 15 | `Fig15_vapor_flux.py` | Period 2 water vapor flux at 2000 m MSL and along the bent cross section |
 
 Some scripts also print diagnostics used in the manuscript.
 
