@@ -21,7 +21,8 @@ Wasserstein_Steenburgh_2027_code/
 ├── Fig01_study_area_map.py ... Fig15_vapor_flux.py   one script per figure
 ├── traj_io.py                   reader for LAGRANTO trajectory files (Figs 9, 10, 14)
 ├── data/
-│   └── SWIVT_precip_QC_summary.csv   manual station QC calls (Figs 3, 7)
+│   ├── SWIVT_precip_QC_summary.csv   manual station QC calls (Figs 3, 7)
+│   └── KMTX_Radar_QPE_ZS_*.npz       KMTX radar-estimated precipitation, one per period (Fig 3)
 └── Fig/                         output figures (Fig_01.png ... Fig_15.png)
 ```
 

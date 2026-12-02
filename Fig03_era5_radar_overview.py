@@ -20,7 +20,9 @@ data/SWIVT_precip_QC_summary.csv are plotted, thinned so no two are
 closer than THIN_KM (the wetter station of a close pair is kept).
 
 Radar accumulations are not computed here; they are loaded from .npz files
-(arrays 'accum', 'grid_lon', 'grid_lat') in RADAR_DIR.
+(arrays 'accum', 'grid_lon', 'grid_lat') in data/, one per period. They
+hold KMTX lowest-tilt (0.5 deg) reflectivity converted to precipitation
+rate with Z = 75*S^2 and accumulated over each period.
 
 Output: Fig/Fig_03.png
 """
@@ -59,14 +61,14 @@ base_path_sfc = 'PATH/TO/DATA/era5/sfc/'
 WRF_path = 'PATH/TO/DATA/CNTRL/'
 domain   = 3
 
-# Radar accumulation .npz files
-RADAR_DIR = 'PATH/TO/DATA/radar/'
-
 # 30 m USGS DEM (same file as Figure 1)
 TERRAIN_FILE = 'PATH/TO/DATA/nutahterrain_USGS30m.nc'
 
+# Radar accumulation .npz files (shipped with this repository)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+RADAR_DIR  = os.path.join(script_dir, 'data')
+
 # Manual station QC calls (shipped with this repository)
-script_dir  = os.path.dirname(os.path.abspath(__file__))
 qc_csv_path = os.path.join(script_dir, 'data', 'SWIVT_precip_QC_summary.csv')
 
 # Minimum spacing (km) between plotted stations
