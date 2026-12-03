@@ -11,8 +11,8 @@ Two periods are analyzed:
 
 - **Pre-trough:** 0300–0900 UTC 23 January 2017
 - **Post-trough:** 2100 UTC 23 January – 0400 UTC 24 January 2017
-
-> **Citation:** 
+ 
+<!-- > **Citation:** -->
 
 ## Contents
 
