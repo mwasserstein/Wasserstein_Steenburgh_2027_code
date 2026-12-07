@@ -340,7 +340,7 @@ for idx, ((period_name, times), ax) in enumerate(zip(periods, axes.flat)):
     ax.text(0.02, 0.98, f'{panel_labels[idx]} Synoptic composite',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
-            va='top', zorder=130)
+            va='top', zorder=400)
 
     # ── Period header centered above the panel
     ax.text(0.5, 1.02, PERIOD_TITLES[idx], transform=ax.transAxes,

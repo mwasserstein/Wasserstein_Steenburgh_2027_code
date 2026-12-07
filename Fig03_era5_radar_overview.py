@@ -361,13 +361,13 @@ def plot_era5_panel(ax, period_name, times, panel_label):
         box_lon_max - box_lon_min,
         box_lat_max - box_lat_min,
         transform=datacrs, fill=False,
-        edgecolor='white', linewidth=1.6, zorder=120,
+        edgecolor='white', linewidth=1.6, zorder=54,
     ))
 
     ax.text(0.02, 0.98, f'{panel_label} Synoptic composite',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
-            va='top', zorder=130)
+            va='top', zorder=400)
     return cf
 
 
@@ -558,7 +558,7 @@ def plot_radar_panel(ax, period_name, start, end, panel_label):
     ax.text(0.02, 0.98, f'{panel_label} Accumulated precipitation',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
-            va='top', ha='left', zorder=130)
+            va='top', ha='left', zorder=400)
     return cf_p
 
 
