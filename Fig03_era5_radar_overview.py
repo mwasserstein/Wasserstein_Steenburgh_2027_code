@@ -361,7 +361,7 @@ def plot_era5_panel(ax, period_name, times, panel_label):
         box_lon_max - box_lon_min,
         box_lat_max - box_lat_min,
         transform=datacrs, fill=False,
-        edgecolor='white', linewidth=1.6, zorder=54,
+        edgecolor='white', linewidth=1.6, zorder=120,
     ))
 
     ax.text(0.02, 0.98, f'{panel_label} Synoptic composite',
@@ -621,6 +621,7 @@ print(f'Panel width {panel_w:.2f} in; top row {h_top:.2f} in, bottom row {h_bot:
 for ax, title in zip(era5_axes, PERIOD_TITLES):
     ax.text(0.5, 1.02, title, transform=ax.transAxes,
             ha='center', va='bottom', fontsize=11, color='black',
+            fontweight='bold',
             clip_on=False)
 
 # ── Colorbars to the right of each row ───────────────────────────────────────
