@@ -126,7 +126,7 @@ def ivt_fill_colors():
 clevs_ivt = [0, 50, 100, 150, 200, 250, 300, 350, 400, 450]
 
 # Alta, UT location
-alta_lon, alta_lat = -111.7, 40.615
+alta_lon, alta_lat = -111.6383, 40.5763
 
 # Smoothing of the synoptic fields (500-hPa hght, 700-hPa wind/temp): Gaussian
 # length scale (km), converted to grid points using the d01 grid spacing
