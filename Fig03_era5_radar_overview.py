@@ -94,7 +94,7 @@ PERIODS = [
 # Column headers centered above each period's top (ERA5) panel
 PERIOD_TITLES = [
     'Pre-trough period\n(0300\u20130900 UTC 23 Jan 2017)',
-    'Post-trough period\n(2100\u20130400 UTC 23\u201324 Jan 2017)',
+    'Post-trough period\n(2100 UTC 23 Jan\u20130400 UTC 24 Jan 2017)',
 ]
 era5_panel_labels  = ['(a)', '(c)']
 radar_panel_labels = ['(b)', '(d)']
