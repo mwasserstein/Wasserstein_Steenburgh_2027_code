@@ -49,6 +49,11 @@ periods = [
     ('Post-trough period', period2_times),
 ]
 panel_labels = ['(a)', '(b)']
+# Column headers centered above each period's panel
+PERIOD_TITLES = [
+    'Pre-trough period\n(0300\u20130900 UTC 23 Jan 2017)',
+    'Post-trough period\n(2100\u20130400 UTC 23\u201324 Jan 2017)',
+]
 period_time_labels = [
     '23 Jan 2017 0300-0900 UTC',
     '23 Jan 2017 2100 UTC - 24 Jan 2017 0400 UTC',
@@ -331,11 +336,16 @@ for idx, ((period_name, times), ax) in enumerate(zip(periods, axes.flat)):
         marker='*', transform=datacrs,
     )
 
-    # ── Panel label with period
-    ax.text(0.02, 0.98, f'{panel_labels[idx]} {period_name}',
+    # ── Panel label
+    ax.text(0.02, 0.98, f'{panel_labels[idx]} Synoptic composite',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
             va='top', zorder=130)
+
+    # ── Period header centered above the panel
+    ax.text(0.5, 1.02, PERIOD_TITLES[idx], transform=ax.transAxes,
+            ha='center', va='bottom', fontsize=11, color='black',
+            clip_on=False)
 
 # ── Shared colorbar ───────────────────────────────────────────────────────────
 cbar_ax = fig.add_axes([0.15, 0.18, 0.70, 0.025])
