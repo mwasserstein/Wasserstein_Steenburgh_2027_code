@@ -7,7 +7,8 @@ Figure 7: WRF (CNTRL) precipitation validation
              station totals from the Synoptic Data API (numbers in boxes
              colored on the same colormap; Alta Collins, CLN, outlined thick)
   (c)        Simulated vs observed accumulated precipitation at Alta
-             Collins (CLN), with both periods shaded
+             Collins (CLN; lines, right axis) and hourly precipitation
+             (bars, left axis), with both periods shaded
 Period 1: 23 Jan 2017 03 UTC - 23 Jan 2017 09 UTC
 Period 2: 23 Jan 2017 21 UTC - 24 Jan 2017 04 UTC
 
@@ -301,6 +302,15 @@ matplotlib.rcParams.update({'font.size': 16, 'axes.titlesize': 16,
 wrf_color = '#1565C0'   # deep blue
 obs_color = '#B71C1C'   # deep red
 
+# Hourly totals at CLN for each hour ending on the hour (bars in panel c).
+# WRF: differences of the top-of-hour accumulations. Obs: the cumulative
+# series interpolated to the same top-of-hour times and differenced.
+_on_hour   = np.array([t.minute == 0 for t in ts_times])
+hr_num     = mdates.date2num(np.array(ts_times)[_on_hour])
+wrf_hourly = np.diff(np.asarray(ts_precip)[_on_hour])
+obs_hourly = np.diff(np.interp(hr_num, mdates.date2num(cln_times), cln_accum))
+hr_mid_num = hr_num[1:] - 0.5 / 24   # bar centered on its hour
+
 # Helper: accumulation during a period from a cumulative array
 def _period_total(times_arr, accum_arr, t0, t1):
     times_arr = list(times_arr)
@@ -500,9 +510,13 @@ def make_figure(keep_ids):
     ax_ts.plot(ts_times,  ts_precip, color=wrf_color, linewidth=2.5, label='Collins Simulated')
     ax_ts.plot(cln_times, cln_accum, color=obs_color, linewidth=2.5, label='Collins Observed')
 
+    # Hourly bars go on a twin axis drawn underneath ax_ts; the period shading
+    # goes on that bottom axis at zorder 0 so it sits behind everything
+    ax_hr = ax_ts.twinx()
+
     period_colors    = ['#FFA500', '#9B59B6']
     for (t0, t1), color, label in zip(period_bounds, period_colors, period_names):
-        ax_ts.axvspan(t0, t1, alpha=0.25, color=color)
+        ax_hr.axvspan(t0, t1, alpha=0.15, color=color, zorder=0)
         ax_ts.axvline(t0, color=color, linewidth=1.5, linestyle='-', zorder=5)
         ax_ts.axvline(t1, color=color, linewidth=1.5, linestyle='-', zorder=5)
 
@@ -521,13 +535,39 @@ def make_figure(keep_ids):
                    fontsize=14, color='black',
                    bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='none', alpha=0.6))
 
+    bar_w = 0.4 / 24   # days; two bars share each hour
+    ax_hr.bar(hr_mid_num - bar_w / 2, wrf_hourly, width=bar_w,
+              color='#8fb3e0', edgecolor='black', linewidth=0.6)
+    ax_hr.bar(hr_mid_num + bar_w / 2, obs_hourly, width=bar_w,
+              color='#e09a9a', edgecolor='black', linewidth=0.6)
+    # Headroom so the bars stay below the period totals at the top
+    hr_max = np.nanmax(np.concatenate([wrf_hourly, obs_hourly]))
+    ax_hr.set_ylim(0, 1.8 * hr_max if hr_max > 0 else 1)
+    ax_hr.set_ylabel('Hourly Precipitation (mm)')
+    # Draw the twin (bars) behind the accumulation lines
+    ax_ts.set_zorder(ax_hr.get_zorder() + 1)
+    ax_ts.patch.set_visible(False)
+    # Hourly (bars) on the left axis, accumulated (lines) on the right
+    ax_hr.yaxis.tick_left()
+    ax_hr.yaxis.set_label_position('left')
+    ax_ts.yaxis.tick_right()
+    ax_ts.yaxis.set_label_position('right')
+
     ax_ts.legend(loc='upper center')
     ax_ts.set_ylabel('Accumulated Precipitation (mm)')
     ax_ts.set_xlabel('Time (UTC)')
     ax_ts.xaxis.set_major_formatter(mdates.DateFormatter('%H%M\n%b %-d'))
     ax_ts.xaxis.set_major_locator(mdates.HourLocator(interval=3))
+    # Hourly minor ticks (same size as major) so each bar pair sits between two ticks
+    ax_ts.xaxis.set_minor_locator(mdates.HourLocator())
+    major_tick = ax_ts.xaxis.get_major_ticks()[0].tick1line
+    ax_ts.tick_params(axis='x', which='minor',
+                      length=major_tick.get_markersize(),
+                      width=major_tick.get_markeredgewidth())
     ax_ts.set_ylim(0,80)
-    ax_ts.grid(True, linestyle='--', linewidth=0.5, alpha=0.7)
+    # Vertical grid lines every hour (major + minor ticks), horizontal on major
+    ax_ts.grid(True, which='both', axis='x', linestyle='--', linewidth=0.5, alpha=0.7)
+    ax_ts.grid(True, which='major', axis='y', linestyle='--', linewidth=0.5, alpha=0.7)
     ax_ts.set_xlim(ts_times[0], ts_times[-1])
     ax_ts.text(0.01, 0.97, '(c)',
                transform=ax_ts.transAxes,
