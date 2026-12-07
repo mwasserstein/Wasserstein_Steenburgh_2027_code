@@ -345,6 +345,7 @@ for idx, ((period_name, times), ax) in enumerate(zip(periods, axes.flat)):
     # ── Period header centered above the panel
     ax.text(0.5, 1.02, PERIOD_TITLES[idx], transform=ax.transAxes,
             ha='center', va='bottom', fontsize=11, color='black',
+            fontweight='bold',
             clip_on=False)
 
 # ── Shared colorbar ───────────────────────────────────────────────────────────
