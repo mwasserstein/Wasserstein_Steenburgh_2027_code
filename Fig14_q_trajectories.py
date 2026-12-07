@@ -14,7 +14,7 @@ The black vertical line marks the longitude used to compute Q depletion
 (domain entry -> LON_THRESHOLD crossing); per-trajectory and summary
 depletion stats (absolute and percent) are printed to the terminal.
 
-The back-trajectories are not computed here. They were precomputed with
+The backwards trajectories were precomputed with
 LAGRANTO (Sprenger and Wernli 2015) from the CNTRL and NOUP d03 output
 and are read from the LAGRANTO output files
 traj.txy.<YYYYMMDD_HHMM>_central_wasatch (one file per release time)

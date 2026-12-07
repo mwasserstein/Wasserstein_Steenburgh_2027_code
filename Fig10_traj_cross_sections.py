@@ -32,7 +32,7 @@ Row 4: cloud water + ice mixing ratio (contourf) + individual hydrometeor
 Every panel also shows that run's N_XS_TRAJ (3) highest release-height
 trajectories (height vs. distance projected onto the line).
 
-The back-trajectories are not computed here. They were precomputed with
+The backwards trajectories were precomputed with
 LAGRANTO (Sprenger and Wernli 2015) from the CNTRL and NOUP d03 output
 and are read from the LAGRANTO output files
 traj.txy.20170123_0700_lone_peak (one file per run)

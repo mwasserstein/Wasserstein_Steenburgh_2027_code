@@ -28,7 +28,7 @@ Row 2: time-mean cloud + ice water path (contourf, kg m-2) with snow (white),
   and the snow / graupel / rain water path legend is in the lower-right
   corner of panel (d).
 
-The back-trajectories are not computed here. They were precomputed with
+The backwards trajectories were precomputed with
 LAGRANTO (Sprenger and Wernli 2015) from the CNTRL and NOUP d03 output
 and are read from the LAGRANTO output files
 traj.txy.20170123_0700_lone_peak (one file per run)
