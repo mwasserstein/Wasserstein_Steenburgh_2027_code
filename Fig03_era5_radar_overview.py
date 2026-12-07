@@ -91,6 +91,11 @@ PERIODS = [
     ('Pre-trough period',  datetime.datetime(2017, 1, 23, 3),  datetime.datetime(2017, 1, 23, 9)),
     ('Post-trough period', datetime.datetime(2017, 1, 23, 21), datetime.datetime(2017, 1, 24, 4)),
 ]
+# Column headers centered above each period's top (ERA5) panel
+PERIOD_TITLES = [
+    'Pre-trough period\n(0300\u20130900 UTC 23 Jan 2017)',
+    'Post-trough period\n(2100\u20130400 UTC 23\u201324 Jan 2017)',
+]
 era5_panel_labels  = ['(a)', '(c)']
 radar_panel_labels = ['(b)', '(d)']
 
@@ -359,7 +364,7 @@ def plot_era5_panel(ax, period_name, times, panel_label):
         edgecolor='white', linewidth=1.6, zorder=54,
     ))
 
-    ax.text(0.02, 0.98, f'{panel_label} {period_name}',
+    ax.text(0.02, 0.98, f'{panel_label} Synoptic composite',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
             va='top', zorder=130)
@@ -550,7 +555,7 @@ def plot_radar_panel(ax, period_name, start, end, panel_label):
     ax.scatter(kslc_lon, kslc_lat, zorder=200, color='white', s=120,
                edgecolor='black', linewidth=0.7, marker='v', transform=datacrs)
 
-    ax.text(0.02, 0.98, f'{panel_label} {period_name}',
+    ax.text(0.02, 0.98, f'{panel_label} Accumulated precipitation',
             transform=ax.transAxes, bbox=props,
             fontsize=9, fontweight='bold',
             va='top', ha='left', zorder=130)
@@ -611,6 +616,12 @@ for j in range(2):
                                 panel_w / FIG_W, h_bot / FIG_H])
 print(f'Panel width {panel_w:.2f} in; top row {h_top:.2f} in, bottom row {h_bot:.2f} in tall; '
       f'figure {FIG_W:.1f} x {FIG_H:.2f} in')
+
+# ── Period headers above the top row ─────────────────────────────────────────
+for ax, title in zip(era5_axes, PERIOD_TITLES):
+    ax.text(0.5, 1.02, title, transform=ax.transAxes,
+            ha='center', va='bottom', fontsize=11, color='black',
+            clip_on=False)
 
 # ── Colorbars to the right of each row ───────────────────────────────────────
 # Draw first so cartopy's fixed aspect has settled the final axes positions.
